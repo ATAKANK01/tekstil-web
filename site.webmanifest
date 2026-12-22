@@ -1,0 +1,13 @@
+{
+  "name": "Emre Tekstil",
+  "short_name": "Emre Tekstil",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#142638",
+  "theme_color": "#142638",
+  "icons": [
+    {"src": "/public/images/brand/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/public/images/brand/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/public/images/brand/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

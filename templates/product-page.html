@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#142638" />
+  <meta name="description" content="{{DESCRIPTION}}" />
+  <meta property="og:type" content="product" />
+  <meta property="og:locale" content="{{LOCALE}}" />
+  <meta property="og:url" content="{{CANONICAL}}" />
+  <meta property="og:title" content="{{TITLE}} | Emre Tekstil" />
+  <meta property="og:description" content="{{DESCRIPTION}}" />
+  <meta property="og:image" content="{{IMAGE_ABSOLUTE}}" />
+  <meta property="og:image:alt" content="{{IMAGE_ALT}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+    
+    
+  <title>{{TITLE}} | Emre Tekstil</title>
+  <link rel="canonical" href="{{CANONICAL}}" />
+  <link rel="alternate" hreflang="tr-TR" href="{{TR_CANONICAL}}" />
+  <link rel="alternate" hreflang="en" href="{{EN_CANONICAL}}" />
+  <link rel="alternate" hreflang="x-default" href="{{TR_CANONICAL}}" />
+  <script type="application/ld+json">{{ORGANIZATION_SCHEMA}}</script>
+  <script type="application/ld+json">{{PRODUCT_SCHEMA}}</script>
+  <script type="application/ld+json">{{BREADCRUMB_SCHEMA}}</script>
+  <link rel="stylesheet" href="{{ROOT}}styles.css" />
+  <link rel="icon" href="{{ROOT}}public/images/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ROOT}}public/images/brand/favicon-32.png" />
+  <link rel="apple-touch-icon" href="{{ROOT}}public/images/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="{{ROOT}}site.webmanifest" />
+</head>
+<body {{BODY_ATTRS}}><a class="skip-link" href="#main">{{SKIP_LABEL}}</a>
+  <header class="site-header"><div class="container header-inner">
+    <a href="{{HOME}}" class="brand" aria-label="Emre Tekstil"><picture class="responsive-picture"><source type="image/webp" srcset="{{ROOT}}public/images/brand/emre-tekstil-logo-horizontal.webp" /><img decoding="async" src="{{ROOT}}public/images/brand/emre-tekstil-logo-horizontal.png" alt="Emre Tekstil" width="360" height="112" /></picture></a>
+    <button class="menu-toggle" type="button" aria-label="{{MENU_LABEL}}" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span></button>
+    <nav class="main-nav" id="main-navigation" aria-label="{{NAV_LABEL}}">
+      <a href="{{HOME}}">{{HOME_LABEL}}</a><a href="{{HOME}}{{PRODUCTS_ANCHOR}}">{{PRODUCTS_LABEL}}</a><a href="{{HOME}}{{FACILITY_ANCHOR}}">{{PRODUCTION_LABEL}}</a><a href="{{HOME}}{{ABOUT_ANCHOR}}">{{ABOUT_LABEL}}</a><a href="{{CERTIFICATES}}">{{CERT_LABEL}}</a><a href="{{HOME}}{{CONTACT_ANCHOR}}" class="nav-contact">{{CONTACT_LABEL}}</a><a class="nav-cta" href="{{QUOTE_LINK}}">{{OFFER_LABEL}} <span aria-hidden="true">↗</span></a>
+      <div class="language-switch" aria-label="{{LANGUAGE_LABEL}}"><a href="{{TR_PATH}}" lang="tr">TR</a><span aria-hidden="true">|</span><a href="{{EN_PATH}}" lang="en">EN</a></div>
+    </nav>
+  </div></header>
+  <main id="main" class="product-page">
+    <section class="product-page-hero"><div class="container product-page-hero-grid">
+      <div><div class="eyebrow"><span></span>{{EYEBROW}}</div><h1 data-product-title>{{TITLE}}</h1><p data-product-summary>{{DESCRIPTION}}</p><div class="product-page-actions"><a class="button" href="{{QUOTE_LINK}}">{{QUOTE_LABEL}} <span aria-hidden="true">↗</span></a><a class="button button-outline catalog-link" href="#" data-catalog-link hidden download>{{CATALOG_LABEL}}</a></div></div>
+      <figure class="product-page-image"><picture class="responsive-picture"><source data-product-image-webp type="image/webp" srcset="{{ROOT}}{{IMAGE_WEBP}}" /><img decoding="async" data-product-image src="{{ROOT}}{{IMAGE}}" alt="{{TITLE}}" fetchpriority="high" width="{{IMAGE_WIDTH}}" height="{{IMAGE_HEIGHT}}" /></picture><figcaption data-product-note>{{NOTE}}</figcaption></figure>
+    </div></section>
+    <section class="section product-page-data" id="specifications"><div class="container">
+      <div class="section-index"><span>01</span><i></i>{{SPEC_LABEL}}</div><h2>{{SPEC_TITLE}}</h2>
+      <div class="product-page-specs" data-product-specs {{SPEC_TABLE_HIDDEN}}><table><caption>{{SPEC_TITLE}}</caption><tbody>
+        <tr {{SPEC_COMPOSITION_HIDDEN}}><th scope="row">{{SPEC_COMPOSITION_LABEL}}</th><td>{{SPEC_COMPOSITION}}</td></tr>
+        <tr {{SPEC_WEIGHT_HIDDEN}}><th scope="row">{{SPEC_WEIGHT_LABEL}}</th><td>{{SPEC_WEIGHT}}</td></tr>
+        <tr {{SPEC_WIDTH_HIDDEN}}><th scope="row">{{SPEC_WIDTH_LABEL}}</th><td>{{SPEC_WIDTH}}</td></tr>
+        <tr {{SPEC_FINISH_HIDDEN}}><th scope="row">{{SPEC_FINISH_LABEL}}</th><td>{{SPEC_FINISH}}</td></tr>
+        <tr {{SPEC_COLORS_HIDDEN}}><th scope="row">{{SPEC_COLORS_LABEL}}</th><td>{{SPEC_COLORS}}</td></tr>
+        <tr {{SPEC_MINIMUMORDER_HIDDEN}}><th scope="row">{{SPEC_MINIMUMORDER_LABEL}}</th><td>{{SPEC_MINIMUMORDER}}</td></tr>
+        <tr {{SPEC_LEADTIME_HIDDEN}}><th scope="row">{{SPEC_LEADTIME_LABEL}}</th><td>{{SPEC_LEADTIME}}</td></tr>
+        <tr {{SPEC_APPLICATION_HIDDEN}}><th scope="row">{{SPEC_APPLICATION_LABEL}}</th><td>{{SPEC_APPLICATION}}</td></tr>
+      </tbody></table></div>
+      <div class="product-spec-empty" data-product-spec-empty hidden><p>{{SPEC_LOADING}}</p><a class="button" href="{{QUOTE_LINK}}">{{OFFER_LABEL}} <span aria-hidden="true">↗</span></a></div>
+      <p class="product-data-note" data-product-data-note hidden>{{SPEC_NOTE}}</p>
+    </div></section>
+    <section class="product-page-cta"><div class="container"><div><div class="eyebrow"><span></span>{{CTA_EYEBROW}}</div><h2>{{CTA_TITLE}}</h2><p>{{CTA_TEXT}}</p></div><a class="button" href="{{QUOTE_LINK}}">{{QUOTE_LABEL}} <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="footer"><div class="topline"><div class="container topline-inner"><span>{{FOOTER_LABEL}}</span><div class="topline-contact"><a href="mailto:{{EMAIL}}">{{EMAIL}}</a><i></i><a href="tel:{{PHONE_LINK}}">{{PHONE_DISPLAY}}</a><i></i><a data-whatsapp href="https://wa.me/{{PHONE_LINK}}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div></div>
+    <div class="container footer-main"><a href="{{HOME}}" class="brand brand-footer"><picture class="responsive-picture"><source type="image/webp" srcset="{{ROOT}}public/images/brand/emre-tekstil-logo-horizontal.webp" /><img decoding="async" src="{{ROOT}}public/images/brand/emre-tekstil-logo-horizontal.png" alt="Emre Tekstil" width="360" height="112" /></picture></a><span>{{ADDRESS}}</span><div class="footer-actions"><a class="catalog-link" href="#" data-catalog-link hidden download>{{CATALOG_LABEL}}</a><a href="{{QUOTE_LINK}}">{{OFFER_LABEL}}</a></div><div data-company-identity hidden></div></div>
+    <div class="container footer-bottom"><span>© <span class="year"></span> Emre Tekstil.</span><nav aria-label="{{LEGAL_LABEL}}"><a href="{{PRIVACY}}">{{PRIVACY_LABEL}}</a><a href="{{HOME}}">{{HOME_LABEL}}</a></nav></div>
+  </footer>
+  <dialog class="image-dialog" aria-label="{{IMAGE_DIALOG_LABEL}}"><button class="image-dialog-close" type="button" aria-label="{{CLOSE_LABEL}}">×</button><picture class="responsive-picture"><source type="image/webp" srcset="{{ROOT}}{{IMAGE_WEBP}}" /><img decoding="async" alt="" width="{{IMAGE_WIDTH}}" height="{{IMAGE_HEIGHT}}" /></picture><p></p></dialog>
+  <div class="whatsapp-region" role="region" aria-label="{{WHATSAPP_REGION_LABEL}}"><a class="whatsapp-fab" data-whatsapp href="https://wa.me/902126184576" target="_blank" rel="noopener noreferrer" aria-label="{{WHATSAPP_LABEL}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .1C5.4.1.1 5.4.1 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6A11.9 11.9 0 0 0 12 23.9c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.5ZM12 21.9c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.9Z"/></svg><span>{{WHATSAPP_LABEL}}</span></a></div>
+  <div class="consent-banner" id="analytics-consent" data-consent-banner hidden role="region" aria-label="{{CONSENT_LABEL}}"><p>{{CONSENT_TEXT}} <a href="{{PRIVACY}}">{{PRIVACY_LABEL}}</a></p><div><button type="button" data-consent="denied">{{DECLINE_LABEL}}</button><button type="button" data-consent="granted">{{ACCEPT_LABEL}}</button></div></div>
+  <script src="{{ROOT}}public/site-config.js" defer></script><script src="{{ROOT}}script.js" defer></script><script src="{{ROOT}}product-page.js" defer></script>
+</body>
+</html>

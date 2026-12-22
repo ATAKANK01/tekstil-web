@@ -1,0 +1,4 @@
+TURNSTILE_SECRET=replace-with-cloudflare-turnstile-secret
+RESEND_API_KEY=replace-with-resend-api-key
+QUOTE_TO=replace-with-inbox-address
+QUOTE_FROM=Emre Tekstil <verified-sender@example.com>

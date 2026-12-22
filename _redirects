@@ -1,0 +1,1 @@
+# Cloudflare Pages redirects are path-based. www to apex is handled by functions/_middleware.js.

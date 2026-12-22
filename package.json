@@ -1,0 +1,24 @@
+{
+  "name": "emre-tekstil-b2b-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:products": "node build-product-pages.mjs",
+    "build": "node build-product-pages.mjs && node scripts/build-site.mjs",
+    "release:check": "node scripts/check-release.mjs",
+    "qa:static": "node scripts/qa-static.mjs",
+    "qa:playwright": "node scripts/qa-playwright.mjs",
+    "qa:api": "node scripts/qa-quote-api.mjs",
+    "qa:media": "node scripts/qa-media.mjs",
+    "images:optimize": "node scripts/qa-media.mjs --optimize",
+    "build:prod": "pnpm run build && pnpm run release:check"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1",
+    "axe-core": "^4.12.0"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

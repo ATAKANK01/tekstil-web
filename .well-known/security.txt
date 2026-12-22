@@ -1,0 +1,4 @@
+Contact: mailto:info@emretekstil.com
+Expires: 2027-12-16T22:23:47Z
+Preferred-Languages: tr, en
+Canonical: https://emretekstil.com/.well-known/security.txt
