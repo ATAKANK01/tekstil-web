@@ -52,7 +52,9 @@ const headerChecks = [];
 const diagnostics = new Map();
 let browser;
 try {
-  browser = await chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--disable-gpu','--no-sandbox'] });
+  const launchOptions = { headless: true, args: ['--disable-gpu','--no-sandbox'] };
+  if (process.platform === 'win32') launchOptions.executablePath = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+  browser = await chromium.launch(launchOptions);
   for (const [slug, pathname] of pages) {
     for (const [viewportLabel, width, height] of viewports) {
       const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
