@@ -59,9 +59,12 @@ try {
     for (const [viewportLabel, width, height] of viewports) {
       const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
       const pageErrors = [];
+      let axeScanning = false;
       page.on('pageerror', (error) => pageErrors.push(`pageerror: ${error.message}`));
       page.on('console', (message) => {
-        if (message.type() === 'error' && !(slug === 'not-found' && /responded with a status of 404/i.test(message.text()))) pageErrors.push(`console: ${message.text()}`);
+        const text = message.text();
+        const axeStyleViolation = axeScanning && /violates the following Content Security Policy directive 'style-src/i.test(text);
+        if (message.type() === 'error' && !axeStyleViolation && !(slug === 'not-found' && /responded with a status of 404/i.test(text))) pageErrors.push(`console: ${text}`);
       });
       page.on('response', (response) => {
         const url = new URL(response.url());
@@ -90,9 +93,11 @@ try {
       if (viewportLabel === '390x844' || viewportLabel === '1440x900') {
         try {
           await page.addScriptTag({ url: `${base}/qa-axe.js` });
+          axeScanning = true;
           const axeResult = await page.evaluate(async () => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'] } }));
+          axeScanning = false;
           for (const violation of axeResult.violations) axeFindings.push({ page: pathname, viewport: viewportLabel, id: violation.id, impact: violation.impact, help: violation.help, nodes: violation.nodes.map((node) => node.target.join(', ')) });
-        } catch (error) { pageErrors.push(`axe-core scan failed: ${error.message}`); }
+        } catch (error) { axeScanning = false; pageErrors.push(`axe-core scan failed: ${error.message}`); }
       }
 
       if (slug === 'home' && (viewportLabel === '360x740' || viewportLabel === '390x844')) {
