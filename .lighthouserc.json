@@ -1,8 +1,16 @@
 {
   "ci": {
     "collect": {
-      "staticDistDir": "./dist",
-      "url": ["http://localhost/", "http://localhost/certificates", "http://localhost/kvkk", "http://localhost/en/", "http://localhost/urunler/cordura", "http://localhost/en/products/cordura"]
+      "startServerCommand": "node scripts/lhci-server.mjs",
+      "startServerReadyPattern": "LHCI server listening",
+      "url": [
+        "http://127.0.0.1:4173/",
+        "http://127.0.0.1:4173/certificates",
+        "http://127.0.0.1:4173/kvkk",
+        "http://127.0.0.1:4173/en/",
+        "http://127.0.0.1:4173/urunler/cordura",
+        "http://127.0.0.1:4173/en/products/cordura"
+      ]
     },
     "assert": {
       "preset": "lighthouse:recommended",
