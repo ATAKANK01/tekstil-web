@@ -10,7 +10,7 @@ const configContext = { window: {} };
 runInNewContext(await fs.readFile(path.join(root, 'public/site-config.js'), 'utf8'), configContext);
 const siteConfig = configContext.window.EMRE_SITE_CONFIG;
 const base = siteConfig.siteUrl.replace(/\/+$/, '');
-const RAW_KEYS = new Set(['PRODUCT_SCHEMA', 'BREADCRUMB_SCHEMA', 'ORGANIZATION_SCHEMA', 'BODY_ATTRS']);
+const RAW_KEYS = new Set(['PRODUCT_SCHEMA', 'BREADCRUMB_SCHEMA', 'ORGANIZATION_SCHEMA', 'BODY_ATTRS', 'RELATED_ITEMS']);
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const jsonLd = (value) => JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 
@@ -23,7 +23,8 @@ const variants = {
     ctaEyebrow: 'PROJE TALEBİ', ctaTitle: 'Numune veya fiyat teklifi alın.', ctaText: 'Uygulama, miktar ve hedeflerinizi paylaşın; uygun teknik yapıyı birlikte değerlendirelim.',
     footer: 'EMRE TEKSTİL · TEKNİK TEKSTİL', address: siteConfig.address, email: siteConfig.email, legal: 'Yasal bağlantılar', privacyLabel: 'KVKK ve Gizlilik',
     imageDialog: 'Ürün görseli', close: 'Görseli kapat', whatsapp: 'WhatsApp ile hızlı teklif alın', whatsappRegion: 'WhatsApp ile hızlı iletişim', consent: 'Analitik tercihleri', consentText: 'Site kullanımını anlamak için analiz çerezleri kullanmak ister misiniz?', decline: 'Reddet', accept: 'Kabul et',
-    prefix: '../', productsUrl: '../products.json', homePage: '/', quotePage: '../?product={{KEY}}#teklif',
+    prefix: '../', productsUrl: '../products.json', homePage: '/', quotePage: '/?product={{KEY}}#teklif',
+    breadcrumbAria: 'Sayfa konumu', relatedEyebrow: 'DİĞER ÜRÜN GRUPLARI', relatedTitle: 'İlgili çözümlerimiz', relatedOpen: 'Ürünü incele',
     bodyAttrs: 'data-products-url="../products.json" data-root-prefix="../" data-product-key="{{KEY}}"'
   },
   en: {
@@ -34,7 +35,8 @@ const variants = {
     ctaEyebrow: 'PROJECT INQUIRY', ctaTitle: 'Request a sample or quotation.', ctaText: 'Share your application, quantity and targets so we can review the right technical construction together.',
     footer: 'EMRE TEKSTIL · TECHNICAL TEXTILES', address: siteConfig.address, email: siteConfig.email, legal: 'Legal links', privacyLabel: 'Privacy notice',
     imageDialog: 'Product image', close: 'Close image', whatsapp: 'Request a quick quote on WhatsApp', whatsappRegion: 'WhatsApp quick contact', consent: 'Analytics preferences', consentText: 'Would you like to allow analytics cookies to help us understand site usage?', decline: 'Decline', accept: 'Accept',
-    prefix: '../../', productsUrl: '../../products.json', homePage: '/en/', quotePage: '../?product={{KEY}}#quote',
+    prefix: '../../', productsUrl: '../../products.json', homePage: '/en/', quotePage: '/en/?product={{KEY}}#quote',
+    breadcrumbAria: 'Breadcrumb', relatedEyebrow: 'MORE PRODUCT GROUPS', relatedTitle: 'Related solutions', relatedOpen: 'View product',
     bodyAttrs: 'data-products-url="../../products.json" data-root-prefix="../../" data-product-key="{{KEY}}"'
   }
 };
@@ -46,7 +48,8 @@ function fill(templateText, values) {
   });
 }
 
-for (const [key, product] of Object.entries(products)) {
+const productEntries = Object.entries(products);
+for (const [entryIndex, [key, product]] of productEntries.entries()) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.slugEn || '')) throw new Error(`Invalid English slug for product ${key}`);
   const trFile = `urunler/${product.slug}.html`;
   const previousEnFile = `en/products/${product.slug}.html`;
@@ -81,6 +84,15 @@ for (const [key, product] of Object.entries(products)) {
       email: siteConfig.email, telephone: siteConfig.phoneE164,
       address: { '@type': 'PostalAddress', streetAddress: 'Cihangir Mah. Güvercin Cad. No: 4, İç Kapı: 75', addressLocality: 'Avcılar', addressRegion: 'İstanbul', ...(siteConfig.postalCode ? { postalCode: siteConfig.postalCode } : {}), addressCountry: 'TR' }
     };
+    const relatedEntries = [1, 2, 3].map((offset) => productEntries[(entryIndex + offset) % productEntries.length]);
+    const relatedItems = relatedEntries.map(([, item]) => {
+      const itemTitle = escapeHtml(language === 'tr' ? item.title : item.titleEn);
+      const itemEyebrow = escapeHtml(language === 'tr' ? item.eyebrow : item.eyebrowEn);
+      const itemHref = language === 'en' ? `/en/products/${item.slugEn}` : `/urunler/${item.slug}`;
+      const itemWebp = `/${item.image.replace(/\.(jpe?g|png)$/i, '.webp')}`;
+      const itemImg = `/${item.image}`;
+      return `<a class="related-card" href="${itemHref}"><div class="related-image"><picture class="responsive-picture"><source type="image/webp" srcset="${itemWebp}" /><img decoding="async" loading="lazy" src="${itemImg}" alt="${itemTitle}" width="${item.imageWidth || 1100}" height="${item.imageHeight || 1422}" /></picture></div><div class="related-copy"><span>${itemEyebrow}</span><h3>${itemTitle}</h3><b>${escapeHtml(variant.relatedOpen)} <span aria-hidden="true">↗</span></b></div></a>`;
+    }).join('');
     const values = {
       LANG: variant.lang, LOCALE: variant.locale, DESCRIPTION: description, CANONICAL: canonical,
       TITLE: title, IMAGE: product.image, IMAGE_ABSOLUTE: imageAbsolute,
@@ -115,7 +127,9 @@ for (const [key, product] of Object.entries(products)) {
       CLOSE_LABEL: variant.close, WHATSAPP_LABEL: variant.whatsapp, WHATSAPP_REGION_LABEL: variant.whatsappRegion, CONSENT_LABEL: variant.consent, CONSENT_TEXT: variant.consentText,
       DECLINE_LABEL: variant.decline, ACCEPT_LABEL: variant.accept,
       KEY: key, SLUG: product.slug, PRODUCTS_ANCHOR: language === 'tr' ? '#urunler' : '#products',
-      EMAIL: siteConfig.email, PHONE_DISPLAY: siteConfig.phoneDisplay, PHONE_LINK: siteConfig.phoneE164.replace(/\D/g, ''),
+      BREADCRUMB_ARIA: variant.breadcrumbAria,
+      RELATED_EYEBROW: variant.relatedEyebrow, RELATED_TITLE: variant.relatedTitle, RELATED_ITEMS: relatedItems,
+      EMAIL: siteConfig.email, PHONE_DISPLAY: siteConfig.phoneDisplay, PHONE_LINK: siteConfig.phoneE164.replace(/[^+\d]/g, ''), WA_LINK: siteConfig.phoneE164.replace(/\D/g, ''),
       TR_PATH: language === 'tr' ? `./${product.slug}` : `../../urunler/${product.slug}`,
       EN_PATH: language === 'en' ? `./${product.slugEn}` : `../en/products/${product.slugEn}`,
       BODY_ATTRS: variant.bodyAttrs.replaceAll('{{KEY}}', key)

@@ -1,19 +1,13 @@
+import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const staticRoot = path.join(root, 'dist');
-let chromium;
-try {
-  ({ chromium } = await import('playwright'));
-} catch {
-  const runtimeRoot = 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1216-1161-0_26.1216.1161.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright/index.mjs';
-  try { ({ chromium } = await import(pathToFileURL(runtimeRoot).href)); }
-  catch { throw new Error('Playwright is required. Run npm install before this QA script.'); }
-}
+const { chromium } = await import('playwright');
 
 const mime = { '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.mp4':'video/mp4','.webm':'video/webm','.ico':'image/x-icon','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8' };
 const pagesHeaders = await fs.readFile(path.join(staticRoot, '_headers'), 'utf8');
@@ -40,7 +34,7 @@ await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const { port } = server.address();
 const base = `http://127.0.0.1:${port}`;
 const pages = [
-  ['home','/index.html'], ['certificates','/certificates.html'], ['privacy','/kvkk.html'],
+  ['home','/index.html'], ['certificates','/certificates.html'], ['certificates-en','/en/certificates.html'], ['privacy','/kvkk.html'],
   ['product-tr','/urunler/cordura.html'], ['product-en','/en/products/cordura.html'],
   ['home-en','/en/index.html'], ['not-found','/qa-unknown-route.html']
 ];
@@ -53,7 +47,8 @@ const diagnostics = new Map();
 let browser;
 try {
   const launchOptions = { headless: true, args: ['--disable-gpu','--no-sandbox'] };
-  if (process.platform === 'win32') launchOptions.executablePath = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+  const winChrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+  if (process.platform === 'win32' && fsSync.existsSync(winChrome)) launchOptions.executablePath = winChrome;
   browser = await chromium.launch(launchOptions);
   for (const [slug, pathname] of pages) {
     for (const [viewportLabel, width, height] of viewports) {
@@ -138,7 +133,9 @@ try {
           if (await page.locator('body').evaluate((body) => body.classList.contains('dialog-open'))) pageErrors.push('Body scroll lock remained after dialogs closed.');
         }
       }
-      if (slug === 'certificates' && viewportLabel === '1440x900') {
+      if ((slug === 'certificates' || slug === 'certificates-en') && viewportLabel === '1440x900') {
+        if (await page.locator('.cert-dialog').isVisible()) pageErrors.push('Certificate dialog is visible on initial page load.');
+        if (await page.locator('.cert-dialog .dialog-close').count() !== 1) pageErrors.push('Certificate dialog must have exactly one close button.');
         await page.locator('[data-cert-open]').first().click();
         if (!(await page.locator('.cert-dialog').evaluate((dialog) => dialog.open))) pageErrors.push('Certificate dialog did not open.');
         const certClose = page.locator('.cert-dialog .dialog-close');
@@ -148,11 +145,12 @@ try {
         await page.keyboard.press('Escape');
         if (!(await page.locator('[data-cert-open]').first().evaluate((button) => document.activeElement === button))) pageErrors.push('Certificate dialog did not restore focus to its opener.');
       }
-      if (slug === 'home' && viewportLabel === '1440x900') {
+      if ((slug === 'home' || slug === 'home-en') && viewportLabel === '1440x900') {
         const consentVisible = await page.locator('[data-consent-banner]').isVisible().catch(() => false);
         if (consentVisible) pageErrors.push('Analytics consent prompt displayed without GA4 ID.');
         const formConsent = await page.locator('[name="privacy_acknowledged"]').count();
         if (formConsent !== 1) pageErrors.push('Privacy notice acknowledgement is missing.');
+        if (await page.locator('.video-toggle').count() !== 1) pageErrors.push('Hero video toggle button is missing.');
       }
       if (pageErrors.length) failures.push(`${slug} @ ${viewportLabel}: ${[...new Set(pageErrors)].join(' | ')}`);
       diagnostics.set(`${slug} @ ${viewportLabel}`, [...new Set(pageErrors)]);

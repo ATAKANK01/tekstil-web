@@ -1,24 +1,16 @@
+import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const optimize = process.argv.includes('--optimize');
-let chromium;
-try { ({ chromium } = await import('playwright')); }
-catch {
-  const runtime = 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1216-1161-0_26.1216.11356.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright/index.mjs';
-  try { ({ chromium } = await import(pathToFileURL(runtime).href)); }
-  catch {
-    const fallback = 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1216-1161-0_26.1216.1161.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright/index.mjs';
-    ({ chromium } = await import(pathToFileURL(fallback).href));
-  }
-}
+const { chromium } = await import('playwright');
 
 async function walk(dir) {
   const files = [];
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
-    if (['.git', 'node_modules', '.wrangler', 'qa-screenshots'].includes(entry.name)) continue;
+    if (['.git', 'node_modules', '.wrangler', 'dist', 'qa-screenshots', 'qa-screenshots-before'].includes(entry.name)) continue;
     const file = path.join(dir, entry.name);
     if (entry.isDirectory()) files.push(...await walk(file)); else files.push(file);
   }
@@ -26,7 +18,10 @@ async function walk(dir) {
 }
 
 const publicFiles = (await walk(path.join(root, 'public'))).filter((file) => /\.(?:jpe?g|webp|png)$/i.test(file));
-const browser = await chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--disable-gpu', '--no-sandbox'] });
+const launchOptions = { headless: true, args: ['--disable-gpu', '--no-sandbox'] };
+const winChrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+if (process.platform === 'win32' && fsSync.existsSync(winChrome)) launchOptions.executablePath = winChrome;
+const browser = await chromium.launch(launchOptions);
 const page = await browser.newPage();
 const dimensions = new Map();
 const resized = [];
@@ -83,9 +78,13 @@ try {
 } finally { await browser.close(); }
 
 const video = path.join(root, 'public/videos/emre-tekstil-uretim.webm');
+const videoMp4 = path.join(root, 'public/videos/emre-tekstil-uretim.mp4');
 const videoStat = await fs.stat(video).catch(() => null);
+const videoMp4Stat = await fs.stat(videoMp4).catch(() => null);
 console.log(`Checked ${publicFiles.length} JPG/WebP/PNG assets.`);
-console.log(`Production video: ${videoStat ? (videoStat.size / 1_000_000).toFixed(2) + ' MB' : 'missing'} (target <4 MB).`);
+console.log(`Production video (WebM): ${videoStat ? (videoStat.size / 1_000_000).toFixed(2) + ' MB' : 'missing'} (target <4 MB).`);
+console.log(`Production video (MP4): ${videoMp4Stat ? (videoMp4Stat.size / 1_000_000).toFixed(2) + ' MB' : 'missing'} (target <4 MB).`);
+if (videoMp4Stat && videoMp4Stat.size >= 4_000_000) console.warn(`Warning: MP4 fallback video is ${(videoMp4Stat.size / 1_000_000).toFixed(2)} MB (recommend compressing below 4 MB).`);
 if (videoStat && videoStat.size >= 4_000_000) errors.push(`Production video exceeds the 4 MB target: ${videoStat.size} bytes`);
 if (resized.length) console.log(`Resized ${resized.length} assets above 2000px:\n- ${resized.join('\n- ')}`);
 else if (optimize) console.log('No images above 2000px required resizing.');

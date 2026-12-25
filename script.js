@@ -347,8 +347,18 @@ if (heroVideo) {
     videoSources.forEach((source) => { source.src = source.dataset.src; });
     heroVideo.load();
     videoToggle?.addEventListener('click', () => {
-      if (heroVideo.paused) { heroVideo.play().catch(() => {}); videoToggle.textContent = 'Duraklat'; videoToggle.setAttribute('aria-label', 'Videoyu duraklat'); videoToggle.setAttribute('aria-pressed', 'false'); }
-      else { heroVideo.pause(); videoToggle.textContent = 'Oynat'; videoToggle.setAttribute('aria-label', 'Videoyu oynat'); videoToggle.setAttribute('aria-pressed', 'true'); }
+      const english = pageLanguage === 'en';
+      if (heroVideo.paused) {
+        heroVideo.play().catch(() => {});
+        videoToggle.textContent = english ? 'Pause' : 'Duraklat';
+        videoToggle.setAttribute('aria-label', english ? 'Pause video' : 'Videoyu duraklat');
+        videoToggle.setAttribute('aria-pressed', 'false');
+      } else {
+        heroVideo.pause();
+        videoToggle.textContent = english ? 'Play' : 'Oynat';
+        videoToggle.setAttribute('aria-label', english ? 'Play video' : 'Videoyu oynat');
+        videoToggle.setAttribute('aria-pressed', 'true');
+      }
     });
     heroVideo.addEventListener('playing', () => {
       heroVideo.classList.add('is-ready');
@@ -484,11 +494,60 @@ if (productDialog) {
   });
 }
 
-/* Keyboard-operable image zoom; product titles live in the enclosing card caption. */
+/* Keyboard-operable image zoom with facility gallery prev/next navigation. */
 if (imageDialog) {
   const enlargedImage = imageDialog.querySelector('img');
   const enlargedCaption = imageDialog.querySelector('p');
   const closeButton = imageDialog.querySelector('.image-dialog-close');
+  const factoryPhotos = [...document.querySelectorAll('.factory-photo')];
+  let activeGalleryIndex = -1;
+
+  let prevButton = null;
+  let nextButton = null;
+  let counterNode = null;
+  if (factoryPhotos.length > 1) {
+    const controls = document.createElement('div');
+    controls.className = 'lightbox-nav';
+    controls.hidden = true;
+    prevButton = document.createElement('button');
+    prevButton.type = 'button';
+    prevButton.className = 'lightbox-btn lightbox-prev';
+    prevButton.setAttribute('aria-label', pageLanguage === 'en' ? 'Previous image' : 'Önceki görsel');
+    prevButton.textContent = '‹';
+    counterNode = document.createElement('span');
+    counterNode.className = 'lightbox-counter';
+    counterNode.setAttribute('aria-live', 'polite');
+    nextButton = document.createElement('button');
+    nextButton.type = 'button';
+    nextButton.className = 'lightbox-btn lightbox-next';
+    nextButton.setAttribute('aria-label', pageLanguage === 'en' ? 'Next image' : 'Sonraki görsel');
+    nextButton.textContent = '›';
+    controls.append(prevButton, counterNode, nextButton);
+    imageDialog.append(controls);
+
+    const stepGallery = (delta) => {
+      if (activeGalleryIndex < 0) return;
+      activeGalleryIndex = (activeGalleryIndex + delta + factoryPhotos.length) % factoryPhotos.length;
+      const container = factoryPhotos[activeGalleryIndex];
+      const image = container.querySelector('img');
+      if (!image) return;
+      const title = container.querySelector('figcaption')?.textContent.trim() || image.alt || (pageLanguage === 'en' ? 'Facility photo' : 'Üretim görseli');
+      setResponsiveImage(enlargedImage, image.src, image.alt);
+      enlargedCaption.textContent = title;
+      counterNode.textContent = `${activeGalleryIndex + 1} / ${factoryPhotos.length}`;
+    };
+    prevButton.addEventListener('click', () => stepGallery(-1));
+    nextButton.addEventListener('click', () => stepGallery(1));
+    imageDialog.addEventListener('keydown', (event) => {
+      if (activeGalleryIndex < 0) return;
+      if (event.key === 'ArrowLeft') { event.preventDefault(); stepGallery(-1); }
+      else if (event.key === 'ArrowRight') { event.preventDefault(); stepGallery(1); }
+    });
+    imageDialog.addEventListener('close', () => {
+      activeGalleryIndex = -1;
+      controls.hidden = true;
+    });
+  }
 
   function showLargeImage(container) {
     const image = container.querySelector('img');
@@ -497,21 +556,29 @@ if (imageDialog) {
     const title = productCard?.querySelector('h3')?.textContent.trim()
       || container.querySelector('figcaption')?.textContent.trim()
       || image.alt
-      || 'Üretim görseli';
+      || (pageLanguage === 'en' ? 'Facility photo' : 'Üretim görseli');
     setResponsiveImage(enlargedImage, image.src, image.alt);
     enlargedCaption.textContent = title;
+    const galleryControls = imageDialog.querySelector('.lightbox-nav');
+    activeGalleryIndex = factoryPhotos.indexOf(container);
+    if (galleryControls && activeGalleryIndex >= 0) {
+      galleryControls.hidden = false;
+      if (counterNode) counterNode.textContent = `${activeGalleryIndex + 1} / ${factoryPhotos.length}`;
+    } else if (galleryControls) {
+      galleryControls.hidden = true;
+    }
     window.openAccessibleDialog(imageDialog, container);
     closeButton?.focus();
   }
 
-  document.querySelectorAll('.factory-photo').forEach((container) => {
+  factoryPhotos.forEach((container) => {
     const title = container.closest('.product-card')?.querySelector('h3')?.textContent.trim()
       || container.querySelector('figcaption')?.textContent.trim()
       || container.querySelector('img')?.alt
-      || 'Üretim görseli';
+      || (pageLanguage === 'en' ? 'Facility photo' : 'Üretim görseli');
     container.tabIndex = 0;
     container.setAttribute('role', 'button');
-    container.setAttribute('aria-label', `${title} görselini büyüt`);
+    container.setAttribute('aria-label', pageLanguage === 'en' ? `Enlarge ${title} image` : `${title} görselini büyüt`);
     container.addEventListener('click', () => showLargeImage(container));
     container.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' || event.key === ' ') {
@@ -525,6 +592,29 @@ if (imageDialog) {
   imageDialog.addEventListener('click', (event) => {
     if (event.target === imageDialog) imageDialog.close();
   });
+}
+
+/* Highlight active section link in header navigation on scroll. */
+const sectionNavLinks = [...document.querySelectorAll('.main-nav > a[href^="#"]')];
+if (sectionNavLinks.length && 'IntersectionObserver' in window) {
+  const linkById = new Map(sectionNavLinks.map((link) => [link.getAttribute('href').slice(1), link]));
+  const sections = [...linkById.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+  const setCurrentLink = (id) => {
+    sectionNavLinks.forEach((link) => {
+      const isMatch = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('is-current', isMatch);
+    });
+  };
+  const visibleSections = new Map();
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visibleSections.set(entry.target.id, entry.intersectionRatio);
+      else visibleSections.delete(entry.target.id);
+    });
+    const active = [...visibleSections.entries()].sort((a, b) => b[1] - a[1])[0];
+    if (active) setCurrentLink(active[0]);
+  }, { rootMargin: '-18% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] });
+  sections.forEach((section) => spy.observe(section));
 }
 
 /* Consent-gated GA4 events. No analytics request is made until consent is granted. */

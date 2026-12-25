@@ -20,7 +20,7 @@ for (const [name, extension] of [['styles','css'],['script','js'],['product-page
 }
 const headers = await fs.readFile(path.join(root,'_headers'),'utf8').catch(()=>'');
 if (!/\/assets\/\*[\s\S]*?Cache-Control:\s*public,\s*max-age=31536000,\s*immutable/i.test(headers)) errors.push('_headers içinde /assets/* immutable kuralı eksik.');
-if (/\/'?unsafe-inline'?/.test(headers)) errors.push('CSP style-src içinde unsafe-inline kaldı.');
+if (/'unsafe-inline'/i.test(headers)) errors.push('CSP style-src içinde unsafe-inline kaldı.');
 const robots = await fs.readFile(path.join(root,'robots.txt'),'utf8');
 if (!/^Disallow:\s*\/api\//m.test(robots)) errors.push('robots.txt /api/ için Disallow içermiyor.');
 if (!/^Expires:\s*\d{4}-\d\d-\d\dT/m.test(await fs.readFile(path.join(root,'.well-known/security.txt'),'utf8').catch(()=>''))) errors.push('security.txt Expires eksik.');

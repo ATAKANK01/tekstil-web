@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:61268",
-  "pages": 7,
+  "base": "http://127.0.0.1:51276",
+  "pages": 8,
   "viewports": 7,
   "screenshots": [
     "qa-screenshots/home/360x740.png",
@@ -17,6 +17,13 @@
     "qa-screenshots/certificates/1280x720.png",
     "qa-screenshots/certificates/1366x768.png",
     "qa-screenshots/certificates/1440x900.png",
+    "qa-screenshots/certificates-en/360x740.png",
+    "qa-screenshots/certificates-en/390x844.png",
+    "qa-screenshots/certificates-en/768x1024.png",
+    "qa-screenshots/certificates-en/1024x768.png",
+    "qa-screenshots/certificates-en/1280x720.png",
+    "qa-screenshots/certificates-en/1366x768.png",
+    "qa-screenshots/certificates-en/1440x900.png",
     "qa-screenshots/privacy/360x740.png",
     "qa-screenshots/privacy/390x844.png",
     "qa-screenshots/privacy/768x1024.png",
@@ -53,20 +60,7 @@
     "qa-screenshots/not-found/1366x768.png",
     "qa-screenshots/not-found/1440x900.png"
   ],
-  "failures": [
-    "home @ 390x844: console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked. | console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-    "home @ 1440x900: console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked. | console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-    "certificates @ 390x844: console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked. | console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-    "certificates @ 1440x900: console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked. | console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-    "privacy @ 390x844: console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked. | console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-    "privacy @ 1440x900: console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked. | console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-    "product-tr @ 390x844: console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked. | console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-    "product-tr @ 1440x900: console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked. | console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-    "product-en @ 390x844: console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked. | console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-    "product-en @ 1440x900: console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked. | console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-    "home-en @ 390x844: console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked. | console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-    "home-en @ 1440x900: console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked. | console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-  ],
+  "failures": [],
   "axeFindings": [],
   "headerChecks": [
     {
@@ -88,83 +82,54 @@
   ],
   "diagnostics": {
     "home @ 360x740": [],
-    "home @ 390x844": [
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-    ],
+    "home @ 390x844": [],
     "home @ 768x1024": [],
     "home @ 1024x768": [],
     "home @ 1280x720": [],
     "home @ 1366x768": [],
-    "home @ 1440x900": [
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-    ],
+    "home @ 1440x900": [],
     "certificates @ 360x740": [],
-    "certificates @ 390x844": [
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-    ],
+    "certificates @ 390x844": [],
     "certificates @ 768x1024": [],
     "certificates @ 1024x768": [],
     "certificates @ 1280x720": [],
     "certificates @ 1366x768": [],
-    "certificates @ 1440x900": [
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-    ],
+    "certificates @ 1440x900": [],
+    "certificates-en @ 360x740": [],
+    "certificates-en @ 390x844": [],
+    "certificates-en @ 768x1024": [],
+    "certificates-en @ 1024x768": [],
+    "certificates-en @ 1280x720": [],
+    "certificates-en @ 1366x768": [],
+    "certificates-en @ 1440x900": [],
     "privacy @ 360x740": [],
-    "privacy @ 390x844": [
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-    ],
+    "privacy @ 390x844": [],
     "privacy @ 768x1024": [],
     "privacy @ 1024x768": [],
     "privacy @ 1280x720": [],
     "privacy @ 1366x768": [],
-    "privacy @ 1440x900": [
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-    ],
+    "privacy @ 1440x900": [],
     "product-tr @ 360x740": [],
-    "product-tr @ 390x844": [
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-    ],
+    "product-tr @ 390x844": [],
     "product-tr @ 768x1024": [],
     "product-tr @ 1024x768": [],
     "product-tr @ 1280x720": [],
     "product-tr @ 1366x768": [],
-    "product-tr @ 1440x900": [
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-    ],
+    "product-tr @ 1440x900": [],
     "product-en @ 360x740": [],
-    "product-en @ 390x844": [
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-    ],
+    "product-en @ 390x844": [],
     "product-en @ 768x1024": [],
     "product-en @ 1024x768": [],
     "product-en @ 1280x720": [],
     "product-en @ 1366x768": [],
-    "product-en @ 1440x900": [
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-    ],
+    "product-en @ 1440x900": [],
     "home-en @ 360x740": [],
-    "home-en @ 390x844": [
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-    ],
+    "home-en @ 390x844": [],
     "home-en @ 768x1024": [],
     "home-en @ 1024x768": [],
     "home-en @ 1280x720": [],
     "home-en @ 1366x768": [],
-    "home-en @ 1440x900": [
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-C/TlPCVD+R3nXOONiohuVyDhfXp0wfj/ujRZLRYyTgI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-      "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Goi0zPntVJ7uNex4RcNkC2YFB1Tl41T80+v1crzuCI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-    ],
+    "home-en @ 1440x900": [],
     "not-found @ 360x740": [],
     "not-found @ 390x844": [],
     "not-found @ 768x1024": [],

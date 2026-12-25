@@ -74,27 +74,31 @@ export async function onRequest({ request, env }) {
   const product = String(fields.product || '').trim();
   const quantity = String(fields.quantity || '').trim();
   const message = String(fields.message || '').trim();
-  if (fields.privacyAcknowledged !== true || !['tr', 'en'].includes(fields.lang)) return json(400, { ok: false, message: 'Privacy acknowledgement is required.' });
+  const lang = fields.lang === 'tr' ? 'tr' : 'en';
+  const msg = (tr, en) => (lang === 'tr' ? tr : en);
+  if (fields.privacyAcknowledged !== true || !['tr', 'en'].includes(fields.lang)) {
+    return json(400, { ok: false, message: msg('Aydınlatma metni onayı gereklidir.', 'Privacy acknowledgement is required.') });
+  }
   const digitCount = contact.replace(/\D/g, '').length;
   if (!name || name.length > MAX.name || !company || company.length > MAX.company || !contact || contact.length > MAX.contact ||
       quantity.length > MAX.quantity || message.length > MAX.message || !PRODUCTS[product] ||
       (!emailPattern.test(contact) && !(phonePattern.test(contact) && digitCount >= 7 && digitCount <= 15))) {
-    return json(400, { ok: false, message: 'Please check the required fields and try again.' });
+    return json(400, { ok: false, message: msg('Lütfen zorunlu alanları kontrol edip tekrar deneyin.', 'Please check the required fields and try again.') });
   }
   if (!env.QUOTE_RATE_LIMIT || !env.TURNSTILE_SECRET || !env.RESEND_API_KEY || !env.QUOTE_TO || !env.QUOTE_FROM) {
-    return json(503, { ok: false, message: 'The request service is not fully configured.' });
+    return json(503, { ok: false, message: msg('Talep servisi henüz tam olarak yapılandırılmamış.', 'The request service is not fully configured.') });
   }
 
   const ip = request.headers.get('CF-Connecting-IP') || '';
+  if (!await verifyTurnstile(String(fields.turnstileToken || ''), ip, env)) {
+    return json(400, { ok: false, message: msg('Güvenlik doğrulaması başarısız oldu. Lütfen tekrar deneyin.', 'Security verification failed. Please try again.') });
+  }
+
   const windowId = Math.floor(Date.now() / 600000);
   const rateKey = `quote:${windowId}:${await hash(ip || 'unknown')}`;
   const current = Number(await env.QUOTE_RATE_LIMIT.get(rateKey) || 0);
-  if (current >= 5) return json(429, { ok: false, message: 'Too many requests. Please try again later.' });
+  if (current >= 5) return json(429, { ok: false, message: msg('Çok fazla talep gönderildi. Lütfen daha sonra tekrar deneyin.', 'Too many requests. Please try again later.') });
   await env.QUOTE_RATE_LIMIT.put(rateKey, String(current + 1), { expirationTtl: 660 });
-
-  if (!await verifyTurnstile(String(fields.turnstileToken || ''), ip, env)) {
-    return json(400, { ok: false, message: 'Security verification failed. Please try again.' });
-  }
 
   const replyTo = emailPattern.test(contact) ? contact : undefined;
   const subject = `Emre Tekstil · ${PRODUCTS[product]} · B2B talep`;
@@ -113,9 +117,9 @@ export async function onRequest({ request, env }) {
       headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify(emailPayload)
     });
-    if (!sent.ok) return json(502, { ok: false, message: 'The request could not be delivered. Please use the email or WhatsApp fallback.' });
+    if (!sent.ok) return json(502, { ok: false, message: msg('Talep iletilemedi. Lütfen e-posta veya WhatsApp seçeneğini kullanın.', 'The request could not be delivered. Please use the email or WhatsApp fallback.') });
   } catch {
-    return json(502, { ok: false, message: 'The request could not be delivered. Please use the email or WhatsApp fallback.' });
+    return json(502, { ok: false, message: msg('Talep iletilemedi. Lütfen e-posta veya WhatsApp seçeneğini kullanın.', 'The request could not be delivered. Please use the email or WhatsApp fallback.') });
   }
-  return json(200, { ok: true, message: 'Your request has been received.' });
+  return json(200, { ok: true, message: msg('Talebiniz alındı. En kısa sürede sizinle iletişime geçeceğiz.', 'Your request has been received.') });
 }

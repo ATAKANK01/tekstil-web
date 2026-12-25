@@ -25,7 +25,6 @@ let securityText = await fs.readFile(securityFile, 'utf8');
 securityText = securityText.replace(/^Contact:.*$/m, `Contact: mailto:${configuredEmail}`)
   .replace(/^Expires:.*$/m, `Expires: ${new Date(Date.now() + 360 * 86400000).toISOString().replace(/\.\d{3}Z$/, 'Z')}`);
 await fs.writeFile(securityFile, securityText);
-await fs.writeFile(path.join(root, '.well-known/security.txt'), securityText);
 // Fingerprint executable assets so immutable caching is safe across deployments.
 let stylesheet = await fs.readFile(path.join(output, 'styles.css'), 'utf8');
 stylesheet = stylesheet.replace(/url\((\s*['"]?)public\//g, 'url($1../public/');
@@ -48,7 +47,8 @@ async function rewriteHtml(dir) {
       let html = await fs.readFile(file, 'utf8');
       for (const [oldName, newName] of Object.entries(fingerprints)) html = html.replaceAll(oldName, newName);
       html = html.replaceAll('https://emretekstil.com/index.html', 'https://emretekstil.com/').replaceAll('https://emretekstil.com/en/index.html', 'https://emretekstil.com/en/').replace(/https:\/\/emretekstil\.com([^"\s<>]*?)\.html(?=["\s<>])/g, 'https://emretekstil.com$1');
-      html = html.replaceAll('href="/index', 'href="/').replaceAll('href="/en/index', 'href="/en/');
+      html = html.replaceAll('href="/index', 'href="/').replaceAll('href="/en/index', 'href="/en/')
+        .replaceAll('href="en/index"', 'href="/en/"').replaceAll('href="../index"', 'href="/"');
       html = html.replaceAll('https://emretekstil.com/en/index', 'https://emretekstil.com/en/').replaceAll('https://emretekstil.com/index', 'https://emretekstil.com/');
       html = html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi, (tag, open, raw, close) => {
         try {
